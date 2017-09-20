@@ -83,3 +83,6 @@
 * [x] **OK** `curl -s -H'Cookie: JSESSIONID=<cookie_id>' 'localhost:8080/v1/user'` -> 401 (Unauthorized) `{"result":"Unauthorized","description":"Sign in or sign up"}`
 
 * [x] **OK** `curl -s -H'Cookie: JSESSIONID=<cookie_id>' 'localhost:8080/v1/user/n02'` -> 404 (Not Found)
+
+## Pull request
+https://github.com/java-park-mail-ru/SpaceInvasion-09-2017/pull/2
