@@ -2,15 +2,21 @@
 
 ## GET /v1/user
 
+Отдаёт текущего user'а или 401, когда пользователь не залогинен
+
 **OK** curl -s 'localhost:8080/v1/user' -> 401 (Unauthorized) {"result":"Unauthorized","description":"Sign in or sign up"}
 
 ## GET /v1/user/{username}
+
+Возвращает user'а по username. В случае отсутствия user'а с запрошенным username отдаёт 404
 
 **OK** curl -s 'localhost:8080/v1/user/n02' -> 404 (Not Found)
 
 **OK** curl -s 'localhost:8080/v1/user/n02' -> 200 (OK) {"email":"N02@ya.ru","username":"n02"}
 
 ## POST /v1/user/signup
+
+Регистрация пользователя. При удачной регистрации возвращается зарегистрированный user, при неудачной 400 и JSON  с ключами 'result', 'description'
 
 **OK** curl -s -XPOST -H'Content-Type: application/json' -d'{"email":"N02@ya.ru","username":"n02","password":"soHardPassword"}' 'localhost:8080/v1/user/signup'` -> 200 (OK) {"email":"N02@ya.ru","username":"n02"}
 
