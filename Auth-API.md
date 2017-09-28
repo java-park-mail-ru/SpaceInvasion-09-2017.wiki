@@ -8,8 +8,6 @@
 
 `curl -s -H'Cookie: JSESSIONID=<cookie_id>' 'localhost:8080/v1/user'` -> 200 (OK) `{"email":"pupkin@ya.ru","username":"n02"}`
 
-`curl -s 'localhost:8080/v1/user'` -> 401 (Unauthorized) `{"result":"Unauthorized","description":"Sign in or sign up"}`
-
 `curl -s -H'Cookie: JSESSIONID=<cookie_id>' 'localhost:8080/v1/user'` -> 401 (Unauthorized) `{"result":"Unauthorized","description":"Sign in or sign up"}`
 
 ## GET /v1/user/{username}
@@ -19,8 +17,6 @@
 `curl -s 'localhost:8080/v1/user/n02' -> 404 (Not Found)`
 
 `curl -s 'localhost:8080/v1/user/n02' -> 200 (OK) {"email":"N02@ya.ru","username":"n02"}`
-
-`curl -s 'localhost:8080/v1/user/n02'` -> 404 (Not Found)
 
 `curl -s -H'Cookie: JSESSIONID=<cookie_id>' 'localhost:8080/v1/user/n02'` -> 404 (Not Found)
 
@@ -50,6 +46,7 @@
 
 `curl -s -XPOST -H'Content-Type: application/json' 'localhost:8080/v1/user/logout'` -> 401 (Unauthorized) `{"result":"Is not sign in yet","description":"You can not logout if you are not singed in"}`
 
+`curl -s -XPOST -H'Content-Type: application/json' 'localhost:8080/v1/user/logout'` -> 200 (OK)
 
 ## PATCH `/v1/user`
 
