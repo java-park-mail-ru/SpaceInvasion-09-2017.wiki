@@ -49,6 +49,8 @@
 #### Not authorized
 * 200 {status: "bad request"}
 
+### GET /v1/user/{username_id}
+
 #### Return user successfully complete
 * 200 {
     "username" : "name"
